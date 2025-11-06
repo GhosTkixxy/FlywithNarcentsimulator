@@ -1,0 +1,3895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fly With Narscent Simulator - Aviation Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --primary-light: #e3f2fd;
+            --accent: #ff6d00;
+            --accent-dark: #e65100;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --light: #f8fdff;
+            --dark: #1a237e;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-fast: all 0.15s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+        }
+        
+        h4 {
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 5rem 0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.4);
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            box-shadow: 0 4px 10px rgba(255, 109, 0, 0.3);
+        }
+        
+        .btn-accent:hover {
+            background-color: var(--accent-dark);
+            box-shadow: 0 8px 20px rgba(255, 109, 0, 0.4);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-success:hover {
+            background-color: #3d8b40;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-sm {
+            padding: 0.6rem 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-lg {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-0 {
+            margin-bottom: 0;
+        }
+        
+        .mt-1 {
+            margin-top: 1rem;
+        }
+        
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+        
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+        
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .splash-logo {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 2rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .logo-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        .logo-text {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+        
+        .splash-text {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary-light), white);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 0.3rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+        
+        .logo h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            padding: 0.5rem 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        nav ul li a:hover:after, nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .menu-toggle:hover {
+            color: var(--primary-dark);
+        }
+        /* Page Content */
+        .page {
+            display: none;
+            min-height: calc(100vh - 80px);
+            margin-top: 80px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 35, 126, 0.85), rgba(13, 71, 161, 0.9)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 10rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(26, 35, 126, 0.7), rgba(255, 109, 0, 0.5));
+            z-index: 1;
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            padding-right: 1rem;
+        }
+        
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(20px);
+            opacity: 0;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .about-image.animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: white;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform: translateY(20px);
+            opacity: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-size: 2.8rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .service-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-content h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .service-content p {
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* FNS Touchdown Section */
+        .touchdown {
+            background: linear-gradient(rgba(26, 35, 126, 0.9), rgba(13, 71, 161, 0.95)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .touchdown:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        
+        .touchdown .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .touchdown-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .touchdown-text h2, .touchdown-text h3, .touchdown-text p {
+            color: white;
+        }
+        
+        .touchdown-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(-20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .touchdown-image.animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .touchdown-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fee-table th, .fee-table td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .fee-table th {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .fee-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* FNS Lite Section */
+        .fns-lite {
+            background-color: white;
+        }
+        
+        .fns-lite-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .fns-lite-text {
+            padding-right: 1rem;
+        }
+        
+        .fns-lite-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transform: translateX(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .fns-lite-image.animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .fns-lite-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background-color: var(--light);
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform: translateY(20px);
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        
+        .pricing-card.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            transform: scale(1.05);
+            border: none;
+        }
+        
+        .pricing-card.featured h3, .pricing-card.featured p, .pricing-card.featured .price {
+            color: white;
+        }
+        
+        .pricing-card.featured .btn {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .pricing-card.featured .btn:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            font-weight: normal;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-features li i {
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+        
+        .pricing-card.featured .pricing-features li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        /* Education Section */
+        .education {
+            background-color: var(--light);
+        }
+        
+        .education-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            background-color: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3);
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .book-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        
+        .book-card.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .book-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .book-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .book-card:hover .book-overlay {
+            opacity: 1;
+        }
+        
+        .book-content {
+            padding: 1.8rem;
+        }
+        
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .book-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+        
+        .book-actions .btn {
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+        
+        /* Video Classes Section */
+        .video-classes {
+            background-color: white;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .video-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-play:hover {
+            background-color: white;
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-play i {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-left: 4px;
+        }
+        
+        .video-content {
+            padding: 1.8rem;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .video-difficulty {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .difficulty-beginner {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .difficulty-intermediate {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .difficulty-advanced {
+            background-color: #fce4ec;
+            color: #c2185b;
+        }
+        
+        /* Sponsorship Section */
+        .sponsorship {
+            background-color: var(--light);
+        }
+        
+        .sponsorship-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .sponsor-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sponsor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .sponsor-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .sponsor-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .sponsor-benefits {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .sponsor-benefits li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sponsor-benefits li:last-child {
+            border-bottom: none;
+        }
+        
+        .sponsor-benefits li i {
+            color: var(--success);
+            font-size: 1.1rem;
+        }
+        /* Payment Options */
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .payment-option {
+            flex: 1;
+            min-width: 140px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: white;
+        }
+        
+        .payment-option.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.1);
+        }
+        
+        .payment-option i {
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            padding: 1rem;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: var(--transition);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+            background-color: var(--primary-light);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Open Sans', sans-serif;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+            outline: none;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-options a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        /* Why Choose Us Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-radius: var(--radius);
+            background-color: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        
+        .feature.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info {
+            padding-right: 1rem;
+        }
+        
+        .contact-form {
+            padding-left: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.8rem;
+        }
+        
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 1.2rem;
+            width: 30px;
+            margin-top: 0.2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background-color: var(--primary-light);
+            border-radius: 50%;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Dashboard */
+        .dashboard-container {
+            padding: 2rem 0;
+        }
+        
+        .dashboard-header {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-welcome {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .dashboard-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .dashboard-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+        }
+        
+        .dashboard-card h3 i {
+            color: var(--primary);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin: 0.8rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+        
+        .performance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .stat-card {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .academy-performance {
+            margin-top: 2rem;
+        }
+        
+        .performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        
+        .performance-table th, .performance-table td {
+            padding: 1rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .performance-table th {
+            background-color: var(--primary-light);
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+        }
+        
+        .performance-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .grade {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        
+        .grade.excellent {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .grade.good {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .grade.average {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .upcoming-events {
+            margin-top: 2rem;
+        }
+        
+        .event-list {
+            list-style: none;
+        }
+        
+        .event-list li {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .event-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .event-date {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            min-width: 90px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Video Player Modal */
+        .video-player-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .video-player-content {
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            position: relative;
+        }
+        
+        .video-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: var(--radius);
+        }
+        
+        /* Programs Page */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .program-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        
+        .program-card.animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .program-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+        
+        .program-card:hover .program-image {
+            transform: scale(1.05);
+        }
+        
+        .program-content {
+            padding: 1.8rem;
+        }
+        
+        .program-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+            font-size: 1.4rem;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-links-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        
+        .social-links-footer a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .social-links-footer a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .about-content, .contact-container, .touchdown-content, .fns-lite-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-text, .contact-info {
+                padding-right: 0;
+            }
+            
+            .contact-form {
+                padding-left: 0;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 85%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                transition: var(--transition);
+                box-shadow: var(--shadow-lg);
+                padding: 2rem;
+                z-index: 1000;
+                overflow-y: auto;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .auth-buttons {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 2rem;
+            }
+            
+            .hero {
+                padding: 8rem 0 4rem;
+                background-attachment: scroll;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .touchdown {
+                background-attachment: scroll;
+            }
+            
+            .fee-table, .performance-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .book-actions {
+                flex-direction: column;
+            }
+            
+            .payment-options {
+                flex-direction: column;
+            }
+            
+            .back-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .dashboard-welcome {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            section {
+                padding: 4rem 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                margin-bottom: 2.5rem;
+            }
+            
+            .pricing-cards, .books-grid, .video-grid, .sponsorship-options, .services-grid, .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .splash-text {
+                font-size: 1.8rem;
+            }
+            
+            .logo-circle {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .modal-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .container {
+                width: 95%;
+            }
+            
+            h1 {
+                font-size: 1.9rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-logo">
+            <div class="logo-circle">
+                <div class="logo-text">✈️</div>
+            </div>
+        </div>
+        <div class="splash-text">NARSCENT</div>
+        <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-plane logo-icon"></i>
+                <h1>NARSCENT</h1>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a class="nav-link active" data-page="home">Home</a></li>
+                    <li><a class="nav-link" data-page="about">About</a></li>
+                    <li><a class="nav-link" data-page="services">Services</a></li>
+                    <li><a class="nav-link" data-page="programs">Programs</a></li>
+                    <li><a class="nav-link" data-page="education">Education</a></li>
+                    <li><a class="nav-link" data-page="video-classes">Video Classes</a></li>
+                    <li><a class="nav-link" data-page="touchdown">FNS Touchdown</a></li>
+                    <li><a class="nav-link" data-page="fns-lite">FNS Lite</a></li>
+                    <li><a class="nav-link" data-page="sponsorship">Sponsor</a></li>
+                    <li><a class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+                
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-sm" id="loginBtn">Student Login</button>
+                    <button class="btn btn-accent btn-sm" id="registerBtn">Register</button>
+                </div>
+                
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="user-avatar" id="userAvatar">JD</div>
+                    <span id="userName">John Doe</span>
+                    <button class="btn btn-sm" id="dashboardBtn">Dashboard</button>
+                    <button class="btn btn-sm" id="logoutBtn">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Giving Wings to the Next Aviation Generation</h1>
+                <h2>Fly with Narscent</h2>
+                <p>At Fly With Narscent Simulator, we are dedicated to fostering a passion for aviation among the next generation of aviation professionals in Tanzania.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-lg" id="explorePrograms">Explore Our Programs</a>
+                    <a href="#" class="btn btn-outline btn-lg" data-page="about">Learn More</a>
+                    <a href="#" class="btn btn-success btn-lg" data-page="sponsorship">Become a Sponsor</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview Section -->
+        <section id="about-preview">
+            <div class="container">
+                <h2 class="section-title">About Us</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Founded in 2021, Fly With Narscent Simulator is committed to providing immersive and educational experiences for children and youth pursuing careers in aviation.</p>
+                        <p>We offer a wide range of programs including airport visits, flight simulator experiences, touchdown (flight learning tours), aviation seminars, consultations, and mentorship to help students gain a deep understanding of the aviation industry.</p>
+                        <a href="#" class="btn" data-page="about">Learn More</a>
+                    </div>
+                    <div class="about-image" id="aboutImage">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Flight Simulator">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Services Preview Section -->
+        <section class="services" id="services-preview">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card" id="serviceCard1">
+                        <div class="service-icon">
+                            <i class="fas fa-plane-departure"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Airport and Aircraft Visits</h3>
+                            <p>We organize engaging and educational airport visits where students can explore the inner workings of a busy airport.</p>
+                            <a href="#" data-page="services" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="service-card" id="serviceCard2">
+                        <div class="service-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Flight Simulator Experiences</h3>
+                            <p>Our state-of-the-art flight simulators provide students with the opportunity to step into the cockpit.</p>
+                            <a href="#" data-page="services" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="service-card" id="serviceCard3">
+                        <div class="service-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Touch Down (Flying Tours)</h3>
+                            <p>Curated flying learning tours where students can accompany certified pilots on scenic flights.</p>
+                            <a href="#" data-page="services" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section>
+            <div class="container">
+                <h2 class="section-title">About Fly With Narscent</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Mission</h3>
+                        <p>To provide an immersive and educational guiding experience for Children and youth pursuing a career in aviation.</p>
+                        
+                        <h3>Our Vision</h3>
+                        <p>Giving wings to the next aviation generation of aviators.</p>
+                        
+                        <h3>Our Story</h3>
+                        <p>Founded in 2021, Fly With Narscent Simulator emerged from a passion for aviation and a desire to inspire the next generation of aviation professionals in Tanzania. Our founders, experienced aviation professionals, recognized the need for accessible, hands-on aviation education for young people with dreams of taking to the skies.</p>
+                        
+                        <p>Today, we continue to expand our programs and reach, always staying true to our mission of making aviation education engaging, accessible, and transformative.</p>
+                    </div>
+                    <div class="about-image" id="aboutPageImage">
+                        <img src="https://images.unsplash.com/photo-1556386737-47dffb451924?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Aviation Education">
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <div class="feature" id="feature1">
+                        <i class="fas fa-users"></i>
+                        <h3>500+ Students</h3>
+                        <p>Inspired and guided towards aviation careers</p>
+                    </div>
+                    
+                    <div class="feature" id="feature2">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>50+ Programs</h3>
+                        <p>Conducted since our founding in 2021</p>
+                    </div>
+                    
+                    <div class="feature" id="feature3">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Nationwide Reach</h3>
+                        <p>Serving students across Tanzania</p>
+                    </div>
+                    
+                    <div class="feature" id="feature4">
+                        <i class="fas fa-star"></i>
+                        <h3>5-Star Rating</h3>
+                        <p>From students and parents</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <section class="services">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card" id="serviceCard1">
+                        <div class="service-icon">
+                            <i class="fas fa-plane-departure"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Airport and Aircraft Visits</h3>
+                            <p>We organize engaging and educational airport visits where students can explore the inner workings of a busy airport. Students get to see aircraft up close, learn about airport operations, and interact with aviation professionals.</p>
+                            <p><strong>Duration:</strong> 3-4 hours</p>
+                            <p><strong>Age Group:</strong> 10-18 years</p>
+                            <a href="#" class="btn book-service" data-service="airport-visit">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="service-card" id="serviceCard2">
+                        <div class="service-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Flight Simulator Experiences</h3>
+                            <p>Our state-of-the-art flight simulators provide students with the opportunity to step into the cockpit. They'll learn basic flight controls, navigation, and experience what it's like to pilot an aircraft in various conditions.</p>
+                            <p><strong>Duration:</strong> 1-2 hours</p>
+                            <p><strong>Age Group:</strong> 12+ years</p>
+                            <a href="#" class="btn book-service" data-service="simulator">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="service-card" id="serviceCard3">
+                        <div class="service-icon">
+                            <i class="fas fa-plane"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Touch Down (Flying Tours)</h3>
+                            <p>Curated flying learning tours where students can accompany certified pilots on scenic flights. This hands-on experience gives students a real taste of aviation while learning about flight operations and safety procedures.</p>
+                            <p><strong>Duration:</strong> 2-3 hours</p>
+                            <p><strong>Age Group:</strong> 14+ years</p>
+                            <a href="#" class="btn book-service" data-service="touchdown">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 4 -->
+                    <div class="service-card" id="serviceCard4">
+                        <div class="service-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Aviation Seminars</h3>
+                            <p>Interactive seminars led by industry professionals covering various aviation topics including career paths, aviation safety, aircraft technology, and the future of aviation in Tanzania.</p>
+                            <p><strong>Duration:</strong> 2 hours</p>
+                            <p><strong>Age Group:</strong> All ages</p>
+                            <a href="#" class="btn book-service" data-service="seminar">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 5 -->
+                    <div class="service-card" id="serviceCard5">
+                        <div class="service-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Career Consultation</h3>
+                            <p>One-on-one sessions with aviation professionals to guide students on educational pathways, career options, and steps to pursue a career in aviation.</p>
+                            <p><strong>Duration:</strong> 1 hour</p>
+                            <p><strong>Age Group:</strong> 15+ years</p>
+                            <a href="#" class="btn book-service" data-service="consultation">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Service 6 -->
+                    <div class="service-card" id="serviceCard6">
+                        <div class="service-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Mentorship Program</h3>
+                            <p>Long-term mentorship pairing students with experienced aviation professionals who provide guidance, support, and industry insights throughout their educational journey.</p>
+                            <p><strong>Duration:</strong> 6-12 months</p>
+                            <p><strong>Age Group:</strong> 16+ years</p>
+                            <a href="#" class="btn book-service" data-service="mentorship">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Programs Page -->
+    <div id="programs" class="page">
+        <section>
+            <div class="container">
+                <h2 class="section-title">Our Programs</h2>
+                <p class="text-center" style="max-width: 800px; margin: 0 auto 3rem;">We offer comprehensive aviation education programs designed to inspire and prepare the next generation of aviation professionals in Tanzania.</p>
+                
+                <div class="programs-grid">
+                    <!-- Program 1 -->
+                    <div class="program-card" id="programCard1">
+                        <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Junior Aviator Program</h3>
+                            <p>An introductory program for young aviation enthusiasts aged 10-14. Students learn basic aviation concepts through interactive activities and hands-on experiences.</p>
+                            <div class="program-meta">
+                                <span><i class="fas fa-clock"></i> 8 weeks</span>
+                                <span><i class="fas fa-users"></i> 10-14 years</span>
+                            </div>
+                            <a href="#" class="btn enroll-program" data-program="junior-aviator">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Program 2 -->
+                    <div class="program-card" id="programCard2">
+                        <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Flight Science Program</h3>
+                            <p>A comprehensive program for students aged 15-18 focusing on the science of flight, aerodynamics, and aircraft systems through theory and practical sessions.</p>
+                            <div class="program-meta">
+                                <span><i class="fas fa-clock"></i> 12 weeks</span>
+                                <span><i class="fas fa-users"></i> 15-18 years</span>
+                            </div>
+                            <a href="#" class="btn enroll-program" data-program="flight-science">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Program 3 -->
+                    <div class="program-card" id="programCard3">
+                        <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Aviation Career Prep</h3>
+                            <p>An intensive program for high school graduates preparing for aviation careers. Includes career guidance, interview preparation, and industry connections.</p>
+                            <div class="program-meta">
+                                <span><i class="fas fa-clock"></i> 16 weeks</span>
+                                <span><i class="fas fa-users"></i> 18+ years</span>
+                            </div>
+                            <a href="#" class="btn enroll-program" data-program="career-prep">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Program 4 -->
+                    <div class="program-card" id="programCard4">
+                        <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1556386736-6b26ccf16c53?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Summer Aviation Camp</h3>
+                            <p>A fun and educational summer program combining aviation theory with exciting hands-on activities, field trips, and simulator experiences.</p>
+                            <div class="program-meta">
+                                <span><i class="fas fa-clock"></i> 4 weeks</span>
+                                <span><i class="fas fa-users"></i> 12-16 years</span>
+                            </div>
+                            <a href="#" class="btn enroll-program" data-program="summer-camp">Enroll Now</a>
+                        </div>
+                    </div>
+                    <!-- Program 5 -->
+                    <div class="program-card" id="programCard5">
+                        <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1578979879663-4ba6a968a50a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Advanced Flight Training</h3>
+                            <p>For students with prior aviation experience, this program offers advanced flight theory, navigation, and extended simulator sessions.</p>
+                            <div class="program-meta">
+                                <span><i class="fas fa-clock"></i> 20 weeks</span>
+                                <span><i class="fas fa-users"></i> 16+ years</span>
+                            </div>
+                            <a href="#" class="btn enroll-program" data-program="advanced-training">Enroll Now</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Program 6 -->
+                    <div class="program-card" id="programCard6">
+                        <div class="program-image" style="background-image: url('https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80');"></div>
+                        <div class="program-content">
+                            <h3>Aviation Leadership Program</h3>
+                            <p>Develop leadership skills within the aviation context. Focus on communication, decision-making, and management in aviation operations.</p>
+                            <div class="program-meta">
+                                <span><i class="fas fa-clock"></i> 10 weeks</span>
+                                <span><i class="fas fa-users"></i> 18+ years</span>
+                            </div>
+                            <a href="#" class="btn enroll-program" data-program="leadership">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Education Page -->
+    <div id="education" class="page">
+        <section class="education">
+            <div class="container">
+                <h2 class="section-title">Educational Resources</h2>
+                <p class="text-center" style="max-width: 800px; margin: 0 auto 2rem;">Access our comprehensive library of aviation books, study materials, and resources to support your learning journey.</p>
+                
+                <div class="education-categories">
+                    <button class="category-btn active" data-category="all">All Resources</button>
+                    <button class="category-btn" data-category="books">Books</button>
+                    <button class="category-btn" data-category="guides">Study Guides</button>
+                    <button class="category-btn" data-category="manuals">Manuals</button>
+                    <button class="category-btn" data-category="career">Career Resources</button>
+                </div>
+                
+                <div class="books-grid">
+                    <!-- Book 1 -->
+                    <div class="book-card" data-category="books">
+                        <div class="book-image" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');">
+                            <div class="book-overlay">
+                                <span class="btn btn-sm">Preview</span>
+                            </div>
+                        </div>
+                        <div class="book-content">
+                            <h3>Introduction to Flight</h3>
+                            <p>A comprehensive guide to the principles of flight, aerodynamics, and aircraft systems for beginners.</p>
+                            <div class="book-meta">
+                                <span><i class="fas fa-book"></i> 320 pages</span>
+                                <span><i class="fas fa-star"></i> 4.8/5</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-sm">Read Online</button>
+                                <button class="btn btn-accent btn-sm">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 2 -->
+                    <div class="book-card" data-category="guides">
+                        <div class="book-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80');">
+                            <div class="book-overlay">
+                                <span class="btn btn-sm">Preview</span>
+                            </div>
+                        </div>
+                        <div class="book-content">
+                            <h3>Aviation Career Guide</h3>
+                            <p>Explore various career paths in aviation and learn how to prepare for success in the industry.</p>
+                            <div class="book-meta">
+                                <span><i class="fas fa-book"></i> 180 pages</span>
+                                <span><i class="fas fa-star"></i> 4.7/5</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-sm">Read Online</button>
+                                <button class="btn btn-accent btn-sm">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 3 -->
+                    <div class="book-card" data-category="manuals">
+                        <div class="book-image" style="background-image: url('https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80');">
+                            <div class="book-overlay">
+                                <span class="btn btn-sm">Preview</span>
+                            </div>
+                        </div>
+                        <div class="book-content">
+                            <h3>Flight Simulator Manual</h3>
+                            <p>Complete guide to operating our flight simulators with detailed instructions and practice scenarios.</p>
+                            <div class="book-meta">
+                                <span><i class="fas fa-book"></i> 150 pages</span>
+                                <span><i class="fas fa-star"></i> 4.9/5</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-sm">Read Online</button>
+                                <button class="btn btn-accent btn-sm">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 4 -->
+                    <div class="book-card" data-category="books">
+                        <div class="book-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                            <div class="book-overlay">
+                                <span class="btn btn-sm">Preview</span>
+                            </div>
+                        </div>
+                        <div class="book-content">
+                            <h3>Aircraft Systems & Operations</h3>
+                            <p>Detailed explanation of modern aircraft systems, their functions, and operational procedures.</p>
+                            <div class="book-meta">
+                                <span><i class="fas fa-book"></i> 420 pages</span>
+                                <span><i class="fas fa-star"></i> 4.6/5</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-sm">Read Online</button>
+                                <button class="btn btn-accent btn-sm">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 5 -->
+                    <div class="book-card" data-category="guides">
+                        <div class="book-image" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');">
+                            <div class="book-overlay">
+                                <span class="btn btn-sm">Preview</span>
+                            </div>
+                        </div>
+                        <div class="book-content">
+                            <h3>Aviation Safety Guide</h3>
+                            <p>Comprehensive safety procedures and protocols for various aviation operations and scenarios.</p>
+                            <div class="book-meta">
+                                <span><i class="fas fa-book"></i> 280 pages</span>
+                                <span><i class="fas fa-star"></i> 4.8/5</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-sm">Read Online</button>
+                                <button class="btn btn-accent btn-sm">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Book 6 -->
+                    <div class="book-card" data-category="career">
+                        <div class="book-image" style="background-image: url('https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                            <div class="book-overlay">
+                                <span class="btn btn-sm">Preview</span>
+                            </div>
+                        </div>
+                        <div class="book-content">
+                            <h3>Pilot Training Roadmap</h3>
+                            <p>Step-by-step guide to becoming a certified pilot, including training requirements and career progression.</p>
+                            <div class="book-meta">
+                                <span><i class="fas fa-book"></i> 210 pages</span>
+                                <span><i class="fas fa-star"></i> 4.7/5</span>
+                            </div>
+                            <div class="book-actions">
+                                <button class="btn btn-sm">Read Online</button>
+                                <button class="btn btn-accent btn-sm">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Video Classes Page -->
+    <div id="video-classes" class="page">
+        <section class="video-classes">
+            <div class="container">
+                <h2 class="section-title">Video Classes</h2>
+                <p class="text-center" style="max-width: 800px; margin: 0 auto 2rem;">Access our comprehensive library of aviation video lessons taught by industry experts. Learn at your own pace from anywhere.</p>
+                
+                <div class="video-grid">
+                    <!-- Video 1 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');">
+                            <div class="video-play" data-video="dQw4w9WgXcQ">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h3>Introduction to Flight Principles</h3>
+                            <p>Learn the basic principles of flight including lift, weight, thrust, and drag.</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 45 min</span>
+                                <span class="video-difficulty difficulty-beginner">Beginner</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video 2 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                            <div class="video-play" data-video="dQw4w9WgXcQ">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h3>Aircraft Systems Overview</h3>
+                            <p>Understand the key systems that make up modern aircraft and how they work together.</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 60 min</span>
+                                <span class="video-difficulty difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video 3 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                            <div class="video-play" data-video="dQw4w9WgXcQ">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h3>Navigation Fundamentals</h3>
+                            <p>Master the basics of air navigation from traditional methods to modern GPS systems.</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 55 min</span>
+                                <span class="video-difficulty difficulty-beginner">Beginner</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video 4 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1556386736-6b26ccf16c53?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                            <div class="video-play" data-video="dQw4w9WgXcQ">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h3>Aviation Safety Procedures</h3>
+                            <p>Learn essential safety protocols and emergency procedures for aviation professionals.</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 70 min</span>
+                                <span class="video-difficulty difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video 5 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1578979879663-4ba6a968a50a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                            <div class="video-play" data-video="dQw4w9WgXcQ">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h3>Meteorology for Pilots</h3>
+                            <p>Understand weather patterns and how they affect flight operations and safety.</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 50 min</span>
+                                <span class="video-difficulty difficulty-intermediate">Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video 6 -->
+                    <div class="video-card">
+                        <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80');">
+                            <div class="video-play" data-video="dQw4w9WgXcQ">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-content">
+                            <h3>Air Traffic Control Basics</h3>
+                            <p>Introduction to air traffic control systems and communication protocols.</p>
+                            <div class="video-meta">
+                                <span><i class="fas fa-clock"></i> 65 min</span>
+                                <span class="video-difficulty difficulty-advanced">Advanced</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FNS Touchdown Page -->
+    <div id="touchdown" class="page">
+        <section class="touchdown">
+            <div class="container">
+                <h2 class="section-title">FNS Touchdown Program</h2>
+                <div class="touchdown-content">
+                    <div class="touchdown-text">
+                        <h3>Experience Real Flight</h3>
+                        <p>Our flagship FNS Touchdown program offers students the unique opportunity to experience real flight with certified pilots. This immersive program combines ground instruction with actual flight time, giving students hands-on experience in aircraft operation.</p>
+                        
+                        <h4>Program Highlights</h4>
+                        <ul style="margin: 1.5rem 0; padding-left: 1.5rem;">
+                            <li>Pre-flight briefing and safety orientation</li>
+                            <li>Hands-on flight experience with certified instructor</li>
+                            <li>Basic flight maneuvers and controls</li>
+                            <li>Navigation and communication procedures</li>
+                            <li>Post-flight debrief and certificate of completion</li>
+                        </ul>
+                        
+                        <h4>Program Fees</h4>
+                        <table class="fee-table">
+                            <thead>
+                                <tr>
+                                    <th>Program</th>
+                                    <th>Duration</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Introductory Flight</td>
+                                    <td>1 hour</td>
+                                    <td>$150</td>
+                                </tr>
+                                <tr>
+                                    <td>Basic Flight Course</td>
+                                    <td>4 hours</td>
+                                    <td>$500</td>
+                                </tr>
+                                <tr>
+                                    <td>Advanced Flight Course</td>
+                                    <td>8 hours</td>
+                                    <td>$900</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <a href="#" class="btn btn-lg mt-2">Enroll in Touchdown Program</a>
+                    </div>
+                    <div class="touchdown-image" id="touchdownImage">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="FNS Touchdown Program">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- FNS Lite Page -->
+    <div id="fns-lite" class="page">
+        <section class="fns-lite">
+            <div class="container">
+                <h2 class="section-title">FNS Lite Program</h2>
+                <div class="fns-lite-content">
+                    <div class="fns-lite-text">
+                        <h3>Affordable Aviation Education</h3>
+                        <p>Our FNS Lite program makes aviation education accessible to more students through affordable pricing and flexible scheduling. This program focuses on foundational aviation knowledge and simulator experiences.</p>
+                        
+                        <h4>Program Features</h4>
+                        <ul style="margin: 1.5rem 0; padding-left: 1.5rem;">
+                            <li>Comprehensive ground school sessions</li>
+                            <li>Extended flight simulator time</li>
+                            <li>Aviation career guidance</li>
+                            <li>Mentorship from industry professionals</li>
+                            <li>Certificate of completion</li>
+                        </ul>
+                        
+                        <p>FNS Lite is perfect for students who want to explore aviation careers without the full commitment of our premium programs. It provides a solid foundation for further aviation education.</p>
+                    </div>
+                    <div class="fns-lite-image" id="fnsLiteImage">
+                        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="FNS Lite Program">
+                    </div>
+                </div>
+                
+                <div class="pricing-cards">
+                    <!-- Lite Plan -->
+                    <div class="pricing-card" id="pricingCard1">
+                        <h3>FNS Lite Basic</h3>
+                        <div class="price">$49<span>/month</span></div>
+                        <p>Perfect for beginners exploring aviation</p>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 4 hours of simulator time</li>
+                            <li><i class="fas fa-check"></i> 2 ground school sessions</li>
+                            <li><i class="fas fa-check"></i> Basic aviation materials</li>
+                            <li><i class="fas fa-check"></i> Email support</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">Get Started</a>
+                    </div>
+                    
+                    <!-- Standard Plan -->
+                    <div class="pricing-card featured" id="pricingCard2">
+                        <h3>FNS Lite Standard</h3>
+                        <div class="price">$99<span>/month</span></div>
+                        <p>Our most popular plan for serious students</p>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 8 hours of simulator time</li>
+                            <li><i class="fas fa-check"></i> 4 ground school sessions</li>
+                            <li><i class="fas fa-check"></i> Comprehensive materials</li>
+                            <li><i class="fas fa-check"></i> Priority support</li>
+                            <li><i class="fas fa-check"></i> Career guidance session</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+                    
+                    <!-- Premium Plan -->
+                    <div class="pricing-card" id="pricingCard3">
+                        <h3>FNS Lite Premium</h3>
+                        <div class="price">$149<span>/month</span></div>
+                        <p>Maximum value for dedicated aviation students</p>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 12 hours of simulator time</li>
+                            <li><i class="fas fa-check"></i> 6 ground school sessions</li>
+                            <li><i class="fas fa-check"></i> All learning materials</li>
+                            <li><i class="fas fa-check"></i> 24/7 support</li>
+                            <li><i class="fas fa-check"></i> Personalized mentorship</li>
+                            <li><i class="fas fa-check"></i> Airport visit included</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sponsorship Page -->
+    <div id="sponsorship" class="page">
+        <section class="sponsorship">
+            <div class="container">
+                <h2 class="section-title">Sponsor a Future Aviator</h2>
+                <p class="text-center" style="max-width: 800px; margin: 0 auto 2rem;">Help us give wings to the next generation of aviation professionals in Tanzania. Your sponsorship can change a young person's life and contribute to the future of aviation in our country.</p>
+                
+                <div class="sponsorship-options">
+                    <!-- Bronze Sponsor -->
+                    <div class="sponsor-card">
+                        <div class="sponsor-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Bronze Sponsor</h3>
+                        <div class="sponsor-amount">$100</div>
+                        <p>Support one student's introductory aviation experience</p>
+                        <ul class="sponsor-benefits">
+                            <li><i class="fas fa-check"></i> Student thank you letter</li>
+                            <li><i class="fas fa-check"></i> Certificate of appreciation</li>
+                            <li><i class="fas fa-check"></i> Name listed on our website</li>
+                        </ul>
+                        <button class="btn sponsor-now" data-tier="bronze">Sponsor Now</button>
+                    </div>
+                    
+                    <!-- Silver Sponsor -->
+                    <div class="sponsor-card">
+                        <div class="sponsor-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Silver Sponsor</h3>
+                        <div class="sponsor-amount">$500</div>
+                        <p>Fund a student's participation in our FNS Lite program</p>
+                        <ul class="sponsor-benefits">
+                            <li><i class="fas fa-check"></i> All Bronze benefits</li>
+                            <li><i class="fas fa-check"></i> Progress reports on sponsored student</li>
+                            <li><i class="fas fa-check"></i> Invitation to student presentations</li>
+                            <li><i class="fas fa-check"></i> Featured sponsor on social media</li>
+                        </ul>
+                        <button class="btn sponsor-now" data-tier="silver">Sponsor Now</button>
+                    </div>
+                    
+                    <!-- Gold Sponsor -->
+                    <div class="sponsor-card">
+                        <div class="sponsor-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Gold Sponsor</h3>
+                        <div class="sponsor-amount">$1,000</div>
+                        <p>Provide full scholarship for our FNS Touchdown program</p>
+                        <ul class="sponsor-benefits">
+                            <li><i class="fas fa-check"></i> All Silver benefits</li>
+                            <li><i class="fas fa-check"></i> Personal meeting with sponsored student</li>
+                            <li><i class="fas fa-check"></i> Recognition at our annual event</li>
+                            <li><i class="fas fa-check"></i> Company logo on our website and materials</li>
+                            <li><i class="fas fa-check"></i> Opportunity to name a scholarship</li>
+                        </ul>
+                        <button class="btn sponsor-now" data-tier="gold">Sponsor Now</button>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    <h3>Other Ways to Support</h3>
+                    <p>Can't sponsor a full program? Consider making a donation of any amount to support our general operations and outreach programs.</p>
+                    <button class="btn btn-accent" id="donateBtn">Make a Donation</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section>
+            <div class="container">
+                <h2 class="section-title">Contact Us</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        <p>Have questions about our programs or services? We'd love to hear from you. Reach out to us using the information below or fill out the contact form.</p>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Our Location</h4>
+                                <p> Aviation Street, Dar es Salaam, Tanzania</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone Number</h4>
+                                <p>+255 741 034 246</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Address</h4>
+                                <p>meenajr@flywithnarscentsimulator.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Operating Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                                <p>Saturday: 9:00 AM - 4:00 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address</label>
+                                <input type="email" id="contactEmail" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactPhone">Phone Number</label>
+                                <input type="tel" id="contactPhone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <select id="contactSubject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="programs">Program Information</option>
+                                    <option value="sponsorship">Sponsorship</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contactMessage">Message</label>
+                                <textarea id="contactMessage" rows="5" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <section class="dashboard-container">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div class="dashboard-welcome">
+                        <div class="user-avatar" id="dashboardAvatar">JD</div>
+                        <div>
+                            <h2>Welcome back, <span id="dashboardUserName">John Doe</span>!</h2>
+                            <p>Here's your learning progress and upcoming activities.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Progress Card -->
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-chart-line"></i> Learning Progress</h3>
+                        <p>You've completed 65% of your current program</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 65%"></div>
+                        </div>
+                        <p><small>Next milestone: Complete Flight Principles module (80%)</small></p>
+                        
+                        <div class="performance-stats">
+                            <div class="stat-card">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Courses Completed</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">24</div>
+                                <div class="stat-label">Hours Learned</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Average Score</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Events Card -->
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-calendar-alt"></i> Upcoming Events</h3>
+                        <div class="upcoming-events">
+                            <ul class="event-list">
+                                <li>
+                                    <div>
+                                        <h4>Flight Simulator Session</h4>
+                                        <p>Advanced maneuvers practice</p>
+                                    </div>
+                                    <div class="event-date">May 15</div>
+                                </li>
+                                <li>
+                                    <div>
+                                        <h4>Aviation Career Seminar</h4>
+                                        <p>Guest speaker: Captain Johnson</p>
+                                    </div>
+                                    <div class="event-date">May 22</div>
+                                </li>
+                                <li>
+                                    <div>
+                                        <h4>Airport Visit</h4>
+                                        <p>JNIA Operations Tour</p>
+                                    </div>
+                                    <div class="event-date">June 5</div>
+                                </li>
+                                <li>
+                                    <div>
+                                        <h4>Final Assessment</h4>
+                                        <p>Flight Principles Exam</p>
+                                    </div>
+                                    <div class="event-date">June 12</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Academy Performance Card -->
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-trophy"></i> Academy Performance</h3>
+                        <div class="academy-performance">
+                            <table class="performance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Progress</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Flight Principles</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 85%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="grade excellent">A</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Aircraft Systems</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 70%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="grade good">B+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Navigation</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 60%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="grade average">B</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Aviation Safety</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress" style="width: 45%"></div>
+                                            </div>
+                                        </td>
+                                        <td><span class="grade good">B+</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Resources Card -->
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-book"></i> Learning Resources</h3>
+                        <p>Access your course materials and additional resources</p>
+                        <div style="display: grid; gap: 1rem; margin-top: 1.5rem;">
+                            <a href="#" class="btn btn-sm" style="justify-content: start;"><i class="fas fa-file-pdf"></i> Flight Principles Textbook</a>
+                            <a href="#" class="btn btn-sm" style="justify-content: start;"><i class="fas fa-video"></i> Aircraft Systems Video Series</a>
+                            <a href="#" class="btn btn-sm" style="justify-content: start;"><i class="fas fa-file-alt"></i> Navigation Practice Exercises</a>
+                            <a href="#" class="btn btn-sm" style="justify-content: start;"><i class="fas fa-chart-bar"></i> Progress Analytics</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Fly With Narscent</h3>
+                    <p>Giving wings to the next aviation generation in Tanzania through immersive educational experiences and hands-on training.</p>
+                    <div class="social-links-footer">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="services">Services</a></li>
+                        <li><a href="#" data-page="programs">Programs</a></li>
+                        <li><a href="#" data-page="education">Education</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#" data-page="touchdown">FNS Touchdown</a></li>
+                        <li><a href="#" data-page="fns-lite">FNS Lite</a></li>
+                        <li><a href="#" data-page="video-classes">Video Classes</a></li>
+                        <li><a href="#" data-page="sponsorship">Sponsorship</a></li>
+                        <li><a href="#" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>  Aviation Street, Dar es Salaam</li>
+                        <li><i class="fas fa-phone"></i> +255 741 034 246 </li>
+                        <li><i class="fas fa-envelope"></i> meenajr@flywithnarscentsimulator.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2021 Fly With Narscent Simulator. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Player Modal -->
+    <div class="video-player-modal" id="videoPlayerModal">
+        <div class="video-player-content">
+            <span class="close-modal">&times;</span>
+            <div class="video-player" id="videoPlayer">
+                <!-- Video will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" id="loginModalContent">
+            <span class="close-modal">&times;</span>
+            <h2>Student Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                
+                <div class="form-options">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn">Login</button>
+                
+                <p style="text-align: center; margin-top: 1.5rem;">
+                    Don't have an account? <a href="#" id="switchToRegister">Register here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content" id="registerModalContent">
+            <span class="close-modal">&times;</span>
+            <h2>Student Registration</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <input type="tel" id="regPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regAge">Age</label>
+                    <input type="number" id="regAge" min="10" max="25" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regInterest">Aviation Interest</label>
+                    <select id="regInterest" required>
+                        <option value="">Select your interest</option>
+                        <option value="pilot">Pilot</option>
+                        <option value="engineer">Aircraft Engineer</option>
+                        <option value="atc">Air Traffic Controller</option>
+                        <option value="cabin">Cabin Crew</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" required>
+                </div>
+                
+                <h3>Payment Information</h3>
+                
+                <div class="payment-options">
+                    <div class="payment-option" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <p>Credit/Debit Card</p>
+                    </div>
+                    <div class="payment-option" data-method="paypal">
+                        <i class="fab fa-paypal"></i>
+                        <p>PayPal</p>
+                    </div>
+                    <div class="payment-option" data-method="mobile">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>Mobile Money</p>
+                    </div>
+                </div>
+                
+                <div id="paymentDetails">
+                    <!-- Payment details will be loaded here based on selection -->
+                </div>
+                
+                <button type="submit" class="btn">Complete Registration</button>
+                
+                <p style="text-align: center; margin-top: 1.5rem;">
+                    Already have an account? <a href="#" id="switchToLogin">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    <!-- Sponsorship Modal -->
+    <div class="modal" id="sponsorModal">
+        <div class="modal-content" id="sponsorModalContent">
+            <span class="close-modal">&times;</span>
+            <h2 id="sponsorTitle">Become a Sponsor</h2>
+            <form id="sponsorForm">
+                <div class="form-group">
+                    <label for="sponsorName">Full Name / Company Name</label>
+                    <input type="text" id="sponsorName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sponsorEmail">Email Address</label>
+                    <input type="email" id="sponsorEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sponsorPhone">Phone Number</label>
+                    <input type="tel" id="sponsorPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sponsorTier">Sponsorship Tier</label>
+                    <select id="sponsorTier" required>
+                        <option value="">Select sponsorship tier</option>
+                        <option value="bronze">Bronze - $100</option>
+                        <option value="silver">Silver - $500</option>
+                        <option value="gold">Gold - $1,000</option>
+                        <option value="custom">Custom Amount</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="customAmountGroup" style="display: none;">
+                    <label for="customAmount">Custom Amount (USD)</label>
+                    <input type="number" id="customAmount" min="10">
+                </div>
+                
+                <div class="payment-options">
+                    <div class="payment-option" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <p>Credit/Debit Card</p>
+                    </div>
+                    <div class="payment-option" data-method="paypal">
+                        <i class="fab fa-paypal"></i>
+                        <p>PayPal</p>
+                    </div>
+                    <div class="payment-option" data-method="bank">
+                        <i class="fas fa-university"></i>
+                        <p>Bank Transfer</p>
+                    </div>
+                </div>
+                
+                <div id="sponsorPaymentDetails">
+                    <!-- Payment details will be loaded here based on selection -->
+                </div>
+                
+                <button type="submit" class="btn">Complete Sponsorship</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Application State
+        const appState = {
+            currentUser: null,
+            isLoggedIn: false,
+            currentPage: 'home',
+            splashScreenShown: false,
+            selectedPaymentMethod: null,
+            selectedSponsorTier: null
+        };
+
+        // DOM Elements
+        const splashScreen = document.getElementById('splashScreen');
+        const loadingProgress = document.getElementById('loadingProgress');
+        const backToTop = document.getElementById('backToTop');
+        const mainHeader = document.getElementById('mainHeader');
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const footerNavs = document.querySelectorAll('.footer-column a');
+        const authButtons = document.getElementById('authButtons');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const dashboardUserName = document.getElementById('dashboardUserName');
+        const dashboardAvatar = document.getElementById('dashboardAvatar');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const dashboardBtn = document.getElementById('dashboardBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const sponsorModal = document.getElementById('sponsorModal');
+        const videoPlayerModal = document.getElementById('videoPlayerModal');
+        const loginModalContent = document.getElementById('loginModalContent');
+        const registerModalContent = document.getElementById('registerModalContent');
+        const sponsorModalContent = document.getElementById('sponsorModalContent');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const explorePrograms = document.getElementById('explorePrograms');
+        const bookServiceButtons = document.querySelectorAll('.book-service');
+        const enrollProgramButtons = document.querySelectorAll('.enroll-program');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const bookCards = document.querySelectorAll('.book-card');
+        const videoPlays = document.querySelectorAll('.video-play');
+        const sponsorButtons = document.querySelectorAll('.sponsor-now');
+        const donateBtn = document.getElementById('donateBtn');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const sponsorTier = document.getElementById('sponsorTier');
+        const customAmountGroup = document.getElementById('customAmountGroup');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const sponsorForm = document.getElementById('sponsorForm');
+        const contactForm = document.getElementById('contactForm');
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const paymentDetails = document.getElementById('paymentDetails');
+        const sponsorPaymentDetails = document.getElementById('sponsorPaymentDetails');
+
+        // Initialize Application
+        function initApp() {
+            // Show splash screen on first load
+            if (!appState.splashScreenShown) {
+                showSplashScreen();
+            } else {
+                splashScreen.classList.add('hidden');
+            }
+
+            // Check if user is logged in (from localStorage)
+            const savedUser = localStorage.getItem('fnsUser');
+            if (savedUser) {
+                appState.currentUser = JSON.parse(savedUser);
+                appState.isLoggedIn = true;
+                updateUIForAuthState();
+            }
+
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Show the current page
+            showPage(appState.currentPage);
+        }
+        // Splash Screen Functions
+        function showSplashScreen() {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 2;
+                loadingProgress.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        splashScreen.classList.add('hidden');
+                        appState.splashScreenShown = true;
+                    }, 500);
+                }
+            }, 50);
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    showPage(page);
+                    setActiveNavLink(link);
+                });
+            });
+
+            footerNavs.forEach(link => {
+                if (link.getAttribute('data-page')) {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = link.getAttribute('data-page');
+                        showPage(page);
+                        setActiveNavLinkByPage(page);
+                    });
+                }
+            });
+
+            // Auth buttons
+            loginBtn.addEventListener('click', () => showModal(loginModal));
+            registerBtn.addEventListener('click', () => showModal(registerModal));
+            logoutBtn.addEventListener('click', handleLogout);
+            dashboardBtn.addEventListener('click', () => {
+                showPage('dashboard');
+                setActiveNavLinkByPage('dashboard');
+            });
+
+            // Modal controls
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    closeModal(loginModal);
+                    closeModal(registerModal);
+                    closeModal(sponsorModal);
+                    closeModal(videoPlayerModal);
+                });
+            });
+
+            switchToRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(loginModal);
+                showModal(registerModal);
+            });
+
+            switchToLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(registerModal);
+                showModal(loginModal);
+            });
+
+            // Forms
+            loginForm.addEventListener('submit', handleLogin);
+            registerForm.addEventListener('submit', handleRegister);
+            sponsorForm.addEventListener('submit', handleSponsor);
+            contactForm.addEventListener('submit', handleContact);
+
+            // Service and program booking
+            bookServiceButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (!appState.isLoggedIn) {
+                        showModal(loginModal);
+                    } else {
+                        const service = button.getAttribute('data-service');
+                        alert(`Booking ${service} service. In a real application, this would open a booking form.`);
+                    }
+                });
+            });
+
+            enrollProgramButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (!appState.isLoggedIn) {
+                        showModal(loginModal);
+                    } else {
+                        const program = button.getAttribute('data-program');
+                        alert(`Enrolling in ${program} program. In a real application, this would open an enrollment form.`);
+                    }
+                });
+            });
+
+            // Education category filtering
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    const category = button.getAttribute('data-category');
+                    filterBooks(category);
+                });
+            });
+
+            // Book actions
+            bookCards.forEach(card => {
+                const readBtn = card.querySelector('.book-actions .btn:first-child');
+                const downloadBtn = card.querySelector('.book-actions .btn-accent');
+                
+                readBtn.addEventListener('click', () => {
+                    const bookTitle = card.querySelector('h3').textContent;
+                    alert(`Opening "${bookTitle}" for reading. In a real application, this would open the book viewer.`);
+                });
+                
+                downloadBtn.addEventListener('click', () => {
+                    const bookTitle = card.querySelector('h3').textContent;
+                    alert(`Downloading "${bookTitle}". In a real application, this would download the PDF file.`);
+                });
+            });
+            // Video play buttons
+            videoPlays.forEach(button => {
+                button.addEventListener('click', () => {
+                    const videoId = button.getAttribute('data-video');
+                    playVideo(videoId);
+                });
+            });
+
+            // Sponsorship buttons
+            sponsorButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tier = button.getAttribute('data-tier');
+                    openSponsorModal(tier);
+                });
+            });
+
+            donateBtn.addEventListener('click', () => {
+                openSponsorModal('custom');
+            });
+
+            // Payment options
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remove selected class from all options
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Add selected class to clicked option
+                    option.classList.add('selected');
+                    
+                    const method = option.getAttribute('data-method');
+                    appState.selectedPaymentMethod = method;
+                    updatePaymentDetails(method);
+                });
+            });
+
+            // Sponsor tier selection
+            sponsorTier.addEventListener('change', () => {
+                const tier = sponsorTier.value;
+                appState.selectedSponsorTier = tier;
+                
+                if (tier === 'custom') {
+                    customAmountGroup.style.display = 'block';
+                } else {
+                    customAmountGroup.style.display = 'none';
+                }
+            });
+
+            // Explore programs button
+            explorePrograms.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('programs');
+                setActiveNavLinkByPage('programs');
+            });
+
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) closeModal(loginModal);
+                if (e.target === registerModal) closeModal(registerModal);
+                if (e.target === sponsorModal) closeModal(sponsorModal);
+                if (e.target === videoPlayerModal) closeModal(videoPlayerModal);
+            });
+
+            // Scroll events
+            window.addEventListener('scroll', handleScroll);
+            
+            // Back to top button
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Scroll handling
+        function handleScroll() {
+            // Header scroll effect
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+            
+            // Back to top button visibility
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+            
+            // Animate elements on scroll
+            animateOnScroll();
+        }
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const animatedElements = document.querySelectorAll('.about-image, .service-card, .feature, .pricing-card, .book-card, .program-card, .touchdown-image, .fns-lite-image');
+            
+            animatedElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animate');
+                }
+            });
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show the selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                appState.currentPage = pageId;
+                
+                // Close mobile menu if open
+                mainNav.classList.remove('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+                
+                // Trigger animations after a short delay
+                setTimeout(() => {
+                    animateOnScroll();
+                }, 100);
+            }
+        }
+
+        function setActiveNavLink(activeLink) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            activeLink.classList.add('active');
+        }
+
+        function setActiveNavLinkByPage(page) {
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-page') === page) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Book Filtering
+        function filterBooks(category) {
+            bookCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Video Player Functions
+        function playVideo(videoId) {
+            videoPlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            showModal(videoPlayerModal);
+        }
+        // Payment Functions
+        function updatePaymentDetails(method) {
+            let html = '';
+            
+            switch(method) {
+                case 'card':
+                    html = `
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" required>
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <div class="form-group" style="flex: 1;">
+                                <label for="cardExpiry">Expiry Date</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label for="cardCVC">CVC</label>
+                                <input type="text" id="cardCVC" placeholder="123" required>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'paypal':
+                    html = `
+                        <div class="form-group">
+                            <p>You will be redirected to PayPal to complete your payment after registration.</p>
+                        </div>
+                    `;
+                    break;
+                case 'mobile':
+                    html = `
+                        <div class="form-group">
+                            <label for="mobileProvider">Mobile Provider</label>
+                            <select id="mobileProvider" required>
+                                <option value="">Select provider</option>
+                                <option value="vodacom">Vodacom M-Pesa</option>
+                                <option value="airtel">Airtel Money</option>
+                                <option value="tigo">Tigo Pesa</option>
+                                <option value="halotel">Halotel HaloPesa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobileNumber">Mobile Number</label>
+                            <input type="tel" id="mobileNumber" required>
+                        </div>
+                    `;
+                    break;
+                case 'bank':
+                    html = `
+                        <div class="form-group">
+                            <p>Please use the following bank details for your transfer:</p>
+                            <p><strong>Bank:</strong> CRDB Bank</p>
+                            <p><strong>Account Name:</strong> Fly With Narscent Simulator</p>
+                            <p><strong>Account Number:</strong> 015C1234567890</p>
+                            <p><strong>Swift Code:</strong> CORUTZTZ</p>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            paymentDetails.innerHTML = html;
+            sponsorPaymentDetails.innerHTML = html;
+        }
+
+        // Modal Functions
+        function showModal(modal) {
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                if (modal === loginModal) {
+                    loginModalContent.classList.add('active');
+                } else if (modal === registerModal) {
+                    registerModalContent.classList.add('active');
+                } else if (modal === sponsorModal) {
+                    sponsorModalContent.classList.add('active');
+                }
+            }, 10);
+        }
+
+        function closeModal(modal) {
+            if (modal === loginModal) {
+                loginModalContent.classList.remove('active');
+            } else if (modal === registerModal) {
+                registerModalContent.classList.remove('active');
+            } else if (modal === sponsorModal) {
+                sponsorModalContent.classList.remove('active');
+            } else if (modal === videoPlayerModal) {
+                videoPlayer.innerHTML = '';
+            }
+            
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        function openSponsorModal(tier) {
+            const title = document.getElementById('sponsorTitle');
+            
+            switch(tier) {
+                case 'bronze':
+                    title.textContent = 'Bronze Sponsorship';
+                    break;
+                case 'silver':
+                    title.textContent = 'Silver Sponsorship';
+                    break;
+                case 'gold':
+                    title.textContent = 'Gold Sponsorship';
+                    break;
+                case 'custom':
+                    title.textContent = 'Make a Donation';
+                    break;
+            }
+            
+            appState.selectedSponsorTier = tier;
+            sponsorTier.value = tier;
+            
+            if (tier === 'custom') {
+                customAmountGroup.style.display = 'block';
+            } else {
+                customAmountGroup.style.display = 'none';
+            }
+            
+            showModal(sponsorModal);
+        }
+
+        // Authentication Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Simple validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // In a real app, this would be an API call
+            // For demo purposes, we'll simulate a successful login
+            const user = {
+                name: 'John Doe',
+                email: email,
+                avatar: 'JD'
+            };
+
+            // Save user to state and localStorage
+            appState.currentUser = user;
+            appState.isLoggedIn = true;
+            localStorage.setItem('fnsUser', JSON.stringify(user));
+
+            // Update UI
+            updateUIForAuthState();
+
+            // Close modal and redirect to dashboard
+            closeModal(loginModal);
+            showPage('dashboard');
+            setActiveNavLinkByPage('dashboard');
+
+            // Reset form
+            loginForm.reset();
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const age = document.getElementById('regAge').value;
+            const interest = document.getElementById('regInterest').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            // Validation
+            if (!name || !email || !phone || !age || !interest || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            if (!appState.selectedPaymentMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+
+            // In a real app, this would be an API call
+            // For demo purposes, we'll simulate a successful registration
+            const user = {
+                name: name,
+                email: email,
+                phone: phone,
+                age: age,
+                interest: interest,
+                avatar: name.split(' ').map(n => n[0]).join('').toUpperCase()
+            };
+
+            // Save user to state and localStorage
+            appState.currentUser = user;
+            appState.isLoggedIn = true;
+            localStorage.setItem('fnsUser', JSON.stringify(user));
+
+            // Update UI
+            updateUIForAuthState();
+
+            // Close modal and redirect to dashboard
+            closeModal(registerModal);
+            showPage('dashboard');
+            setActiveNavLinkByPage('dashboard');
+
+            // Reset form
+            registerForm.reset();
+            
+            // Show payment success message
+            alert('Registration successful! Payment processed. Welcome to Fly With Narscent!');
+        }
+
+        function handleSponsor(e) {
+            e.preventDefault();
+            const name = document.getElementById('sponsorName').value;
+            const email = document.getElementById('sponsorEmail').value;
+            const phone = document.getElementById('sponsorPhone').value;
+            const tier = document.getElementById('sponsorTier').value;
+            const customAmount = document.getElementById('customAmount') ? document.getElementById('customAmount').value : null;
+
+            // Validation
+            if (!name || !email || !phone || !tier) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            if (tier === 'custom' && (!customAmount || customAmount < 10)) {
+                alert('Please enter a valid custom amount (minimum $10)');
+                return;
+            }
+
+            if (!appState.selectedPaymentMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            // Process sponsorship (in a real app, this would be an API call)
+            let amount = 0;
+            let tierName = '';
+            
+            switch(tier) {
+                case 'bronze':
+                    amount = 100;
+                    tierName = 'Bronze';
+                    break;
+                case 'silver':
+                    amount = 500;
+                    tierName = 'Silver';
+                    break;
+                case 'gold':
+                    amount = 1000;
+                    tierName = 'Gold';
+                    break;
+                case 'custom':
+                    amount = customAmount;
+                    tierName = 'Custom';
+                    break;
+            }
+
+            // Show success message
+            alert(`Thank you for your ${tierName} sponsorship of $${amount}! Your support will help aspiring aviators achieve their dreams.`);
+
+            // Close modal
+            closeModal(sponsorModal);
+            
+            // Reset form
+            sponsorForm.reset();
+        }
+
+        function handleLogout() {
+            // Clear user data
+            appState.currentUser = null;
+            appState.isLoggedIn = false;
+            localStorage.removeItem('fnsUser');
+
+            // Update UI
+            updateUIForAuthState();
+
+            // Redirect to home page
+            showPage('home');
+            setActiveNavLinkByPage('home');
+        }
+
+        function updateUIForAuthState() {
+            if (appState.isLoggedIn && appState.currentUser) {
+                // User is logged in
+                authButtons.style.display = 'none';
+                userInfo.style.display = 'flex';
+                
+                // Update user info
+                userName.textContent = appState.currentUser.name;
+                userAvatar.textContent = appState.currentUser.avatar;
+                dashboardUserName.textContent = appState.currentUser.name;
+                dashboardAvatar.textContent = appState.currentUser.avatar;
+            } else {
+                // User is not logged in
+                authButtons.style.display = 'flex';
+                userInfo.style.display = 'none';
+            }
+        }
+
+        // Form Handlers
+        function handleContact(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            contactForm.reset();
+        }
+
+        // Initialize the application when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
